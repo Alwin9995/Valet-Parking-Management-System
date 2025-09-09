@@ -1,0 +1,59 @@
+
+
+
+CREATE TABLE `users` (
+  `id` int(10) NOT NULL,
+  `name` varchar(20) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `password` varchar(30) NOT NULL,
+  `role` varchar(10) NOT NULL,
+  `contact` varchar(10) NOT NULL
+);
+
+
+CREATE TABLE `parking_records` (
+  `id` int(11) NOT NULL,
+  `customer_email` varchar(100) DEFAULT NULL,
+  `vehicle_number` varchar(20) DEFAULT NULL,
+  `registered_time` datetime DEFAULT NULL,
+  `parked_time` datetime DEFAULT NULL,
+  `moved_to_retrieval_area` datetime DEFAULT NULL,
+  `retrieval_requested_time` datetime DEFAULT NULL,
+  `pickup_ready_time` datetime DEFAULT NULL
+);
+
+
+CREATE TABLE `retrieval_requests` (
+  `id` int(10) NOT NULL,
+  `vehicle_number` varchar(20) NOT NULL,
+  `customer_email` varchar(30) NOT NULL,
+  `request_time` datetime(6) NOT NULL,
+  `status` varchar(50) NOT NULL,
+  `contact` int(10) NOT NULL
+);
+
+
+
+CREATE TABLE `vehicle_checkins` (
+  `id` int(11) NOT NULL,
+  `owner_name` varchar(100) NOT NULL,
+  `vehicle_number` varchar(50) NOT NULL,
+  `vehicle_type` varchar(50) NOT NULL,
+  `contact` varchar(20) NOT NULL,
+  `checkin_time` timestamp NOT NULL DEFAULT current_timestamp(),
+  `status` varchar(10) NOT NULL DEFAULT 'entered',
+  `checkout_time` timestamp NULL DEFAULT NULL,
+  `staff_id` varchar(10) NOT NULL,
+  `amount` int(20) NOT NULL
+);
+
+
+CREATE TABLE `payments` (
+  `id` int(11) NOT NULL,
+  `contact` varchar(20) NOT NULL,
+  `vehicle_number` varchar(20) NOT NULL,
+  `method` varchar(50) NOT NULL,
+  `details` varchar(100) DEFAULT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `payment_time` datetime DEFAULT current_timestamp()
+)
